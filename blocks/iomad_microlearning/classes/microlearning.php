@@ -1578,6 +1578,15 @@ class microlearning {
             $context = context_course::instance($courseid);
             if (is_enrolled($context, $user->id)) {
                 mtrace("User {$user->id} already enrolled in course {$courseid}");
+
+                // Restore the original session state
+                if ($original_session_company !== null) {
+                    $SESSION->currenteditingcompany = $original_session_company;
+                } else {
+                    unset($SESSION->currenteditingcompany);
+                }
+
+                return true;
             }
             // Get the default student role
             $studentrole = $DB->get_record('role', array('shortname' => 'student'));
